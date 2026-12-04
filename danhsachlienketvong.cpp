@@ -26,6 +26,7 @@ void insert_Head(LList *L, Data x){
     Node *pp;
     pp = (Node*)malloc(sizeof(Node));
     pp -> infor = x;
+    if(pp == NULL) return;
     //pp -> link = NULL;
     if(emptyList(*L)){
         L -> pHead = pp;
@@ -33,7 +34,7 @@ void insert_Head(LList *L, Data x){
         pp -> link = pp; 
     }else{
         pp -> link = L->pHead;
-        L -> pHead == pp;
+        L -> pHead = pp;
 		L -> pTail -> link = L->pHead; 
     } 
     L -> spt++; 
@@ -74,7 +75,7 @@ void insert_After(LList *L, Node *q,Data x){
 void del_Head(LList *L){
     Node *pp;
     if(emptyList(*L)) return;
-    pp == L->pHead;
+    pp = L->pHead;
     if(L->pHead == L->pTail){
     	L->pHead = NULL;
     	L->pTail = NULL;
@@ -87,22 +88,23 @@ void del_Head(LList *L){
 } 
 void del_After(LList *L, Node *q){
     Node *pp;
-    if(NULL == q || emptyList(*L)) return;
+    if(q == NULL || emptyList(*L)) return;
     pp = q->link;
-    if(pp==q){
-    	L->pHead=NULL;
-    	L->pTail=NULL;
-	}else{
+    if(pp == q){
+        L->pHead = NULL;
+        L->pTail = NULL;
+    }else{
         q->link = pp->link;
         if(pp == L->pHead){
-        	L->pHead = pp->link;
-        	L->pTail -> link = L->pHead;
-		}
-        if(pp==L->pTail)
-           L->pTail = q; 
-        free(pp);
-        L ->spt--; 
-    } 
+            L->pHead = pp->link;
+        }
+        if(pp == L->pTail){
+            L->pTail = q;
+        }
+        L->pTail->link = L->pHead;
+    }
+    free(pp);
+    L->spt--;
 }
 void del_K(LList *L,int id){
 	if(emptyList(*L)) return;
@@ -124,21 +126,21 @@ void del_K(LList *L,int id){
 void tach(LList L, LList *L1, LList *L2){
     initList(L1);
     initList(L2);
+    if(emptyList(L)) return;
     Node *pp = L.pHead;
-    while(pp != L.pHead){
+    do{
         float dtb = (pp->infor.d1 + pp->infor.d2 + pp->infor.d3) / 3;
         if(dtb < 4){
-            insert_Head(L1, pp->infor);
+            insert_Tail(L1, pp->infor);
         }else{
-            insert_Head(L2, pp->infor);
+            insert_Tail(L2, pp->infor);
         }
 
         pp = pp->link;
-    }
+    }while(pp != L.pHead);
 }
 void ghep(LList L1, LList L2, LList *L){
     initList(L);
-
     Node *p1 = L1.pHead;
     Node *p2 = L2.pHead;
     
@@ -214,9 +216,9 @@ int main(){
         printf("\n 3: Them nut vao sau mot nut khac trong danh sach");
         printf("\n 4: Xoa nut dau danh sach");
         printf("\n 5: Xoa 1 sau mot nut khac trong danh sach");
-        printf("\n 6: Xoa theo id");
-        printf("\n 7: Tach ds");
-        printf("\n 8: Ghep ds");
+        printf("\n 6: Xóa theo id");
+        printf("\n 7: Tách ds");
+        printf("\n 8: Ghép ds");
         printf("\n 9: duyet ds");
         printf("\n 0: thoat");
         printf("\n Moi ban chon: ");
@@ -241,15 +243,25 @@ int main(){
                 int id;
                 scanf("%d", &id);
                 Node *q = L.pHead;
-                while(q != NULL && q->infor.masv != id)
-                    q = q->link;
-                if(q != NULL){
-                    nhap(&x);
-                    if(x.masv > 0)
-                        insert_After(&L, q, x);
+
+                if(!emptyList(L)){
+                    do{
+                        if(q->infor.masv == id)
+                            break;
+                        q = q->link;
+                    }while(q != L.pHead);
+
+                    if(q->infor.masv == id){
+                        nhap(&x);
+
+                        if(x.masv > 0)
+                            insert_After(&L, q, x);
+                    }else{
+                        printf("Khong tim thay nut\n");
+                    }
                 }
                 break;
-            } 
+            }
             case 4:
                 del_Head(&L); 
                 break;
@@ -257,17 +269,21 @@ int main(){
                 int id;
                 printf("Nhap ma sinh vien muon xoa nut dang sau: ");
                 scanf("%d", &id);
-
                 Node *q = L.pHead;
+                if(!emptyList(L)){
+                    do{
+                        if(q->infor.masv == id)
+                            break;
 
-                while(q != NULL && q->infor.masv != id){
-                    q = q->link;
-                }
+                        q = q->link;
 
-                if(q != NULL){
-                    del_After(&L, q);
-                }else{
-                    printf("Khong tim thay nut\n");
+                    }while(q != L.pHead);
+
+                    if(q->infor.masv == id){
+                        del_After(&L, q);
+                    }else{
+                        printf("Khong tim thay nut\n");
+                    }
                 }
                 break;
             }
