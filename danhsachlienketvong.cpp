@@ -214,9 +214,9 @@ int main(){
         printf("\n 3: Them nut vao sau mot nut khac trong danh sach");
         printf("\n 4: Xoa nut dau danh sach");
         printf("\n 5: Xoa 1 sau mot nut khac trong danh sach");
-        printf("\n 6: Xóa theo id");
-        printf("\n 7: Tách ds");
-        printf("\n 8: Ghép ds");
+        printf("\n 6: Xoa theo id");
+        printf("\n 7: Tach ds");
+        printf("\n 8: Ghep ds");
         printf("\n 9: duyet ds");
         printf("\n 0: thoat");
         printf("\n Moi ban chon: ");
